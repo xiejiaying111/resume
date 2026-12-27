@@ -1,21 +1,13 @@
-name: Publish portfolio
+name: Package static mirror
 on:
   push:
-    branches: [main]
+    branches: [mirror-v4]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
-  deploy:
+  package:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -24,9 +16,10 @@ jobs:
         run: |
           cat parts/clip-aa parts/clip-ab > dist/motiongit-demo.mp4
           echo "11c7a0a4a5e0173a19ecb358b799c622c4c57c04508031a8eafcbaac837beb84  dist/motiongit-demo.mp4" | sha256sum --check -
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          path: dist
-      - id: publish
-        uses: actions/deploy-pages@v5
+          name: jiaying-portfolio-v4
+          path: dist/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
