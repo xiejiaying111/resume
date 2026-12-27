@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Test static host with a blank 6964-byte reference page
@@ -18,5 +18,13 @@ jobs:
           mkdir probe
           echo '<!doctype html><html lang="zh"><title>Portfolio hosting test</title><main>V4 connectivity test</main></html>' >probe/index.html
           truncate -s 6964 probe/index.html
-          npx --yes netlify-cli deploy --allow-anonymous --dir=probe --no-build --json > "$RUNNER_TEMP/info" 2>&1 || { grep -ioE 'error [a-z ]{1,40}|unknown option [a-z-]{1,24}|unauthorized|forbidden|rate limit' "$RUNNER_TEMP/info" || true; exit 1; }
-          grep -Eo 'https://[a-zA-Z0-9-]+\.netlify\.app' "$RUNNER_TEMP/info" | sort -u
+          npx --yes netlify-cli deploy --allow-anonymous --dir=probe --no-build --prod > "$RUNNER_TEMP/info" 2>&1 || { grep -ioE 'error [a-z ]{1,40}|unknown option [a-z-]{1,24}|unauthorized|forbidden|rate limit' "$RUNNER_TEMP/info" || true; exit 1; }
+          python - <<'PY'
+          import os,re
+          raw=open(os.environ['RUNNER_TEMP']+'/info').read()
+          urls=set(re.findall(r'[a-zA-Z0-9-]+\.netlify\.app',raw))
+          for host in urls:print("https://"+host)
+          if not urls:
+            print(re.sub('[A-Za-z0-9_./?%:+-]{16,}', '[redacted]',raw)[-640:])
+            raise SystemExit(1)
+          PY
