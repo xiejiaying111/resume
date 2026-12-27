@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e0f0ff">
+<title>解加应 · AI 应用落地与技术支持</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='15' fill='%2314243b'/%3E%3Cpath d='M36 12v24c0 15-20 15-20 1' stroke='white' fill='none' stroke-width='7'/%3E%3Ccircle cx='48' cy='43' r='4' fill='%2364aafa'/%3E%3C/svg%3E">
+<meta name="description" content="解加应的个人简历与项目演示，涵盖 AI 应用、浏览器扩展、移动端产品和网络技术支持。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="covers.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studies.css">
+</head>
+<body>
+<div class="sky"></div>
+<main id="home">
+<header>
+<button id="reset" aria-label="回到卡片视图并还原顺序" title="还原初始排列">Jiaying<span>.</span></button>
+<nav><button id="bio" aria-haspopup="dialog" aria-controls="resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8M8 17h5"/></svg>简历</button>
+<div class="seg" role="group" aria-label="项目展示方式">
+<button id="fan" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M5 7 2 8l3 12 4-1M19 7l3 1-3 12-4-1"/><rect x="7.5" y="4" width="9" height="14" rx="1.6"/></svg>卡片</button>
+<button id="list" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>目录</button>
+</div>
+</nav></header>
+<section class="intro"><h1>解加应</h1><p>AI 应用落地 <span>·</span> 技术支持</p></section>
+<section id="index" aria-label="项目目录" inert>
+<div class="rows"><div class="cap">个人项目</div><div id="items"></div></div><div id="preview"></div>
+</section>
+<section id="under" aria-live="polite"><div id="caption"></div>
+<div class="hint"><svg viewBox="0 0 24 24"><path d="M6.2 12V6.9a1.6 1.6 0 0 1 3.2 0v4.3-7.4a1.6 1.6 0 0 1 3.2 0v7.4-6a1.6 1.6 0 0 1 3.2 0v6.4-4a1.6 1.6 0 0 1 3.2 0V14c0 5-2.8 7.5-6.7 7.5-3 0-4.5-.9-6.4-3.4l-3.3-4.5c-1.1-1.8.7-3.5 2.3-2.2L7 13.5"/></svg>拖动换位<span>·</span>点击播放</div>
+</section>
+<footer><div><svg viewBox="0 0 24 24"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>北京，中国</div>
+<button id="restore" hidden><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 10a8 8 0 1 1 2 8"/></svg>还原排列</button>
+<div class="keys"><button id="prev" aria-label="上一个项目"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="next" aria-label="下一个项目"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>切换项目</div>
+</footer>
+</main>
+<div id="deck" aria-label="项目卡片"></div>
+<div id="previewControls" hidden>
+<button id="playPause" aria-label="播放宣传片"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="start" d="M7 4l12 8-12 8Z"/></svg></button>
+<button id="sound" aria-label="打开声音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></svg></button>
+</div>
+<div id="shade"></div>
+<section id="panel" role="dialog" aria-modal="true" aria-labelledby="project" inert>
+<button id="close" aria-label="关闭视频，返回项目" title="关闭 (Esc)"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+<div id="slot"></div><div id="kind">流程示意 · 12 秒</div>
+<div class="info"><div><h2 id="project"></h2><p id="desc"></p><p id="tools"></p></div><button id="another">下一个项目</button></div>
+<div id="caseNav" hidden></div>
+<div id="story" hidden>
+ <div class="storyGrid">
+  <div class="overview">
+   <div class="context"><span id="area"></span><time id="period"></time></div>
+   <h2 id="caseName"></h2>
+   <p id="lead"></p>
+  </div>
+  <div class="reel">
+   <div id="stage"></div>
+   <p id="reelCaption" hidden>操作实录 · 从文案到文字动效</p>
+   <div id="chapters" role="group" aria-label="跳转到演示片段"></div>
+  </div>
+  <div class="evidence">
+   <dl id="stats"></dl>
+   <div id="account"></div>
+  </div>
+ </div>
+</div>
+</section>
+<dialog id="resume" aria-labelledby="cvname">
+<div class="paper">
+<div class="bar"><b>个人简历</b><a href="resume.pdf" download="解加应_简历.pdf">下载 PDF</a><button id="dismiss" aria-label="关闭简历" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<article>
+<div class="profile"><h2 id="cvname">解加应</h2><span>北京 · 通信工程本科</span></div>
+<p class="role">AI 应用落地 · 技术支持</p>
+<p class="statement">我在银行数据中心做网络运维，也把工作和生活中的小麻烦做成工具。从核对一批巡检表，到和朋友一起记餐，我负责拆解需求、取舍方案，和 AI 编程工具一起开发，再用真实场景验收。</p>
+<section><h3>工作经历</h3>
+<div class="entry"><h4>网络二线运维工程师</h4><time>2025.01 至今</time></div>
+<p class="org">北京泰和利通科技有限公司 · 驻场中国光大银行</p>
+<p>负责双机房大数据区近 400 台设备及带外网的巡检与告警处理。编写生产变更和回退方案，分析报文定位故障，并参与搭建 40 余台设备的仿真环境，验证路由收敛。</p>
+<div class="entry"><h4>网络工程师 · 实习</h4><time>2023.10 – 2024.11</time></div>
+<p class="org">职联科技（天津）有限公司</p>
+<p>与 3 名同事共同实施教学楼网络，覆盖 9 间教室、450 多个接入点及数据机房。完成链路调试，验证教室电脑与机房互通。</p></section>
+<section><h3>个人项目</h3><div id="cvprojects"></div>
+<h4>离线业务自动化工具</h4><p>把 40 份区域表格、每份 32 张工作表的汇总工作放到浏览器本地完成。另为财务场景制作凭证生成器，按票号、税率和借贷方向批量生成凭证。</p>
+<h4>H5 互动小游戏</h4><p>为抖音小站适配两款刮刮乐，将画面迁移到 Canvas，分别处理推荐页点按和详情页滑动。两款均通过资源包校验。</p></section>
+<section><h3>技术与交付</h3><p>用 Python、FastAPI 和 Pydantic 搭建问答服务，完成 8 项接口契约测试。用 pytest、Vitest 和真机验证版本，通过 GitHub Actions 构建并分发 Android 安装包。</p></section>
+<section><h3>教育背景</h3><div class="entry"><h4>防灾科技学院</h4><time>2020.09 – 2024.06</time></div><p>通信工程 · 本科</p></section>
+</article></div></dialog>
+<script src="studies.js"></script>
+<script src="main.js"></script>
+</body></html>

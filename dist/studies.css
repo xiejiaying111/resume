@@ -1,0 +1,121 @@
+/* Project detail view. The original deck card moves into the measured stage. */
+#panel.study{
+ --space:clamp(24px,4.5vw,84px);
+ --blue:#1264bc;
+ --muted:#445c76;
+ --line:#243b5c26;
+ display:block;inset:0;margin:0;width:100%;height:100%;max-width:none;
+ overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;overflow-x:hidden;
+ background:linear-gradient(128deg,#d9ecff91,#f7fbffe6 73%,#ebf5ff);
+}
+.modal #panel.study{pointer-events:auto}
+.study #kind,.study #slot,.study .info{display:none}
+.study #caseNav{
+ display:flex;align-items:center;justify-content:flex-end;gap:26px;z-index:95;
+ position:fixed;right:var(--space);top:max(env(safe-area-inset-top),clamp(18px,3.5vh,38px));
+}
+.study #close{position:static;width:40px;height:40px}
+.study #another{color:var(--blue);font-size:15px;margin:0}
+.study #another:hover{text-decoration:underline;text-underline-offset:4px}
+.study #story{
+ display:grid;min-height:100%;padding:clamp(86px,10vh,118px) var(--space) max(56px,7vh);
+ align-items:center;justify-items:center;user-select:text;
+}
+.storyGrid{
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+ grid-template-areas:"reel intro" "reel text";grid-template-rows:auto auto;
+ align-content:center;column-gap:clamp(44px,5vw,90px);width:min(100%,1240px);
+}
+.vertical .storyGrid{width:min(100%,1060px);grid-template-columns:minmax(0,.74fr) minmax(0,1fr);column-gap:clamp(58px,7vw,118px)}
+.overview{grid-area:intro;align-self:end}
+.context{font-size:16px;line-height:1.35;color:var(--blue);display:flex;align-items:center;gap:16px;font-weight:500}
+.context time{border-left:1px solid #50769c52;padding-left:16px;color:var(--muted);font-size:15px;line-height:1}
+#caseName{font-weight:700;font-size:clamp(46px,4.85vw,78px);line-height:1.1;letter-spacing:-.059em;margin:13px 0 16px}
+#lead{margin:0;font-size:clamp(18px,1.48vw,24px);line-height:1.6;color:#263f5c;text-wrap:pretty}
+.reel{grid-area:reel;align-self:center;min-width:0}
+#stage{width:100%;margin:auto}
+.vertical #stage{height:clamp(480px,68dvh,762px);width:auto;max-width:100%;max-height:78vw}
+.study .card.expanded{
+ touch-action:pan-y pinch-zoom;border-radius:18px;background:#fff;
+ box-shadow:0 1px 3px #1837561c,0 20px 50px -14px #173f7033,0 45px 95px -40px #173f7029;
+}
+.study.vertical .card.expanded{border-radius:clamp(18px,2.2vw,32px)}
+.study .card.ready .film{background:#f8faff}
+.study .card.ready .art,.index .study .card.ready .frame:before{visibility:hidden}
+#chapters{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:clamp(20px,3.1vh,32px) auto 0;
+ max-width:464px;user-select:none;
+}
+.study:not(.vertical) #chapters{max-width:none}
+#chapters button{
+ color:var(--muted);text-align:center;font-size:15px;line-height:1.5;
+ padding:11px 0 6px;border-top:2px solid #173b5e24;transition:border-color .24s,color .24s
+}
+#chapters time{display:block;color:inherit;font-size:14px;letter-spacing:.01em;margin-bottom:2px}
+#chapters button[aria-current],#chapters button:hover{border-color:var(--blue);color:var(--blue)}
+.evidence{grid-area:text}
+#stats{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+ margin:clamp(22px,3.1vh,38px) 0;padding:clamp(18px,2.55vh,32px) 0;
+ border-block:1px solid var(--line)
+}
+#stats div{display:flex;flex-direction:column-reverse;align-items:flex-start}
+#stats dt{color:var(--muted);font-size:14px;line-height:1.5}
+#stats dd{margin:0 0 5px;font-weight:700;font-size:clamp(29px,2.7vw,44px);letter-spacing:-.055em;line-height:1.1}
+#stats dd span{font-size:16px;margin-left:6px;letter-spacing:0;font-weight:500}
+#account{display:grid;gap:clamp(17px,2.2vh,30px)}
+#account h3{font-size:18px;line-height:1.45;margin:0 0 5px;letter-spacing:.01em}
+#account p{color:#3a506a;font-size:16px;line-height:1.76;margin:0;text-wrap:pretty}
+.modal .study :is(.overview,.evidence,#chapters){animation:fade .46s .15s both}
+@media(min-width:901px) and (max-height:810px){
+ .study #story{padding-top:73px;padding-bottom:36px}
+ #caseName{font-size:48px;margin:9px 0 12px}
+ #lead{font-size:18px}
+ #stats{margin:18px 0;padding:15px 0}
+ #account{gap:14px}
+ #account p{line-height:1.62}
+}
+@media(max-width:1050px) and (min-width:901px){
+ .storyGrid,.vertical .storyGrid{grid-template-columns:40% 1fr;column-gap:42px}
+ .vertical #stage{height:min(62dvh,74vw)}
+ #stats dt{font-size:13px}
+}
+@media(max-width:900px){
+ #panel.study{--space:clamp(21px,6.1vw,46px)}
+ .study #story{padding-top:calc(75px + env(safe-area-inset-top));padding-bottom:calc(54px + env(safe-area-inset-bottom))}
+ .study #caseNav{
+  top:0;right:0;left:0;padding:calc(12px + env(safe-area-inset-top)) var(--space) 10px;
+  background:#e9f4ffdb;backdrop-filter:blur(22px);gap:20px
+ }
+ .study #close{width:36px;height:36px}
+ .storyGrid,.vertical .storyGrid{grid-template-columns:100%;grid-template-areas:"intro" "reel" "text";width:min(100%,620px)}
+ .context{font-size:15px}.context time{font-size:14px}
+ #caseName{font-size:clamp(38px,10.8vw,60px);margin:9px 0 11px}
+ #lead{font-size:clamp(17px,3vw,21px);line-height:1.62}
+ .reel{margin:24px 0 0}
+ .vertical #stage{height:clamp(338px,51dvh,630px);max-height:125vw}
+ .study.vertical .card.expanded{border-radius:19px}
+ #chapters{margin-top:20px;gap:6px}
+ #chapters button{font-size:14px;padding-top:7px}
+ #chapters time{font-size:13px}
+ #stats{margin:21px 0 28px;padding:20px 0;gap:5px}
+ #stats dd{font-size:clamp(27px,7vw,36px)}
+ #stats dd span{font-size:14px;margin-left:4px}
+ #stats dt{font-size:clamp(13px,3.4vw,15px)}
+ #account{gap:24px}
+ #account h3{font-size:19px}
+}
+@media(max-width:365px){
+ #panel.study{--space:16px}
+ #stats dt{font-size:12px}
+ #stats dd{font-size:25px}
+ #stats dd span{font-size:13px}
+}
+#lead{text-wrap:balance;white-space:pre-line}
+@media(max-width:380px){#lead{white-space:normal}}
+#reelCaption{margin:20px 0 0;text-align:center;font-size:15px;line-height:1.5;color:var(--muted)}
+#reelCaption:not([hidden]) + #chapters{margin-top:16px}
+@media(min-width:901px) and (max-height:760px){
+ .study #caseNav{right:0;left:0;top:0;padding:12px var(--space);background:#ebf5ffdc;backdrop-filter:blur(18px)}
+ .study #story{padding-top:90px}
+}
