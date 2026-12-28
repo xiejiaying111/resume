@@ -9,7 +9,6 @@
  background:linear-gradient(128deg,#d9ecff91,#f7fbffe6 73%,#ebf5ff);
 }
 .modal #panel.study{pointer-events:auto}
-.study #kind,.study #slot,.study .info{display:none}
 .study #caseNav{
  display:flex;align-items:center;justify-content:flex-end;gap:26px;z-index:95;
  position:fixed;right:var(--space);top:max(env(safe-area-inset-top),clamp(18px,3.5vh,38px));
@@ -64,6 +63,11 @@
 #stats dd{margin:0 0 5px;font-weight:700;font-size:clamp(29px,2.7vw,44px);letter-spacing:-.055em;line-height:1.1}
 #stats dd span{font-size:16px;margin-left:6px;letter-spacing:0;font-weight:500}
 #account{display:grid;gap:clamp(17px,2.2vh,30px)}
+@media(min-width:901px){.study #story:has(details){padding-block:74px 36px}}
+#account details{border-top:1px solid var(--line);padding-top:15px}
+#account summary{color:var(--blue);cursor:pointer;font-size:16px;font-weight:600;line-height:1.55}
+#account details p{margin-top:10px}
+#previewControls #sound[hidden]{display:none}
 #account h3{font-size:18px;line-height:1.45;margin:0 0 5px;letter-spacing:.01em}
 #account p{color:#3a506a;font-size:16px;line-height:1.76;margin:0;text-wrap:pretty}
 .modal .study :is(.overview,.evidence,#chapters){animation:fade .46s .15s both}

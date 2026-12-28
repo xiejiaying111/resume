@@ -6,10 +6,9 @@ const data=[
  ['DoWhat','个人健身训练','按目标选课，跟练、计时，完成一次训练打卡。','left bottom'],
  ['MotionGit','云端视频制作','将五段素材按顺序排列，对齐配音和字幕，导出竖屏短片。','right bottom']
 ]
-const jiehuaNotes=['多层评论里，先确认回复的是谁，再生成三条候选。用 43 对样本做 AI 盲评，调整提示词后，候选直接可用率从 48.8% 提升到 60.9%。','JavaScript · Chrome 扩展 · Native Messaging']
 // The directory plays a trailer. Expanding the same card opens the working demo.
 const media=[
- {demo:'0'},
+ {promo:'0',demo:'jiehua-demo',silent:true},
  {promo:'fit-promo',demo:'fit-demo',portrait:true},
  {promo:'dowhat-v2',demo:'dowhat-demo',portrait:true},
  {promo:'motiongit',demo:'motiongit-demo'}
@@ -88,6 +87,7 @@ function syncPreview(){
   if(i!==active||!canPreview())return
   previewIndex=i
   trailer.muted=true
+  sound.hidden=!!media[i].silent
   trailer.poster=file+'.webp'
   frame.append(trailer)
   trailer.src=file+'.mp4'
@@ -143,7 +143,6 @@ function rectPose(el){
 }
 function target(i){
  if(opened===i){
-  if(!panel.classList.contains('study'))return rectPose($('slot'))
   const box=rectPose($('stage'))
   box.y+=panel.scrollTop
   return box
@@ -299,31 +298,18 @@ function node(tag,value){
  element.textContent=value
  return element
 }
-const studyNav=$('caseNav'),story=$('story'),chapters=$('chapters')
+const story=$('story'),chapters=$('chapters')
 function showDetails(i){
  const name=data[i][0],study=studies[name]
- const classic=panel.querySelector('.info')
- panel.classList.toggle('study',!!study)
  panel.classList.toggle('vertical',!!media[i].portrait)
- panel.setAttribute('aria-labelledby',study?'caseName':'project')
- studyNav.hidden=story.hidden=!study
- $('kind').hidden=!!study
  panel.scrollTop=0
- if(!study){
-  panel.prepend($('close'))
-  classic.append($('another'))
-  $('project').textContent=name
-  $('desc').textContent=jiehuaNotes[0]
-  $('tools').textContent=jiehuaNotes[1]
-  return
- }
- studyNav.append($('another'),$('close'))
- $('reelCaption').hidden=name!=='MotionGit'
+ $('reelCaption').hidden=!study.caption
+ $('reelCaption').textContent=study.caption||''
  $('caseName').textContent=name
  $('area').textContent=study.category
  $('period').textContent=study.date
  $('lead').textContent=study.lead
- $('stage').style.aspectRatio=['','720 / 1600','1170 / 2532','1280 / 720'][i]
+ $('stage').style.aspectRatio=['16 / 9','720 / 1600','1170 / 2532','1280 / 720'][i]
  $('stats').replaceChildren(...study.stats.map(([count,unit,label])=>{
   const item=node('div',''),number=node('dd',count)
   number.append(node('span',unit))
@@ -335,6 +321,11 @@ function showDetails(i){
   block.append(node('h3',title),node('p',description))
   return block
  }))
+ for(const [title,...paragraphs] of study.details||[]){
+  const block=node('details','')
+  block.append(node('summary',title),...paragraphs.map(text=>node('p',text)))
+  $('account').append(block)
+ }
  const video=videos[i]
  chapters.replaceChildren(...study.chapters.map(([at,label])=>{
   const b=node('button','')
@@ -364,7 +355,7 @@ panel.addEventListener('click',e=>{
 })
 new ResizeObserver(()=>{
  if(opened!==null&&panel.classList.contains('study'))layout()
-}).observe($('stage'))
+}).observe(story.querySelector('.storyGrid'))
 function open(i,origin){
  if(resume.open||opened!==null||gesture||closing)return
  const id=++token
@@ -495,7 +486,7 @@ window.addEventListener('keydown',e=>{
   if(e.key==='Tab'){
    const markers=story.hidden?[]:Array.from(chapters.children)
    const player=cards[opened].classList.contains('unavailable')?cards[opened].querySelector('.retry'):videos[opened]
-   const tabs=[$('close'),player,...markers,$('another')]
+   const tabs=[$('close'),player,...markers,...$('account').querySelectorAll('summary'),$('another')]
    e.preventDefault();tabs[(tabs.indexOf(document.activeElement)+(e.shiftKey?tabs.length-1:1))%tabs.length].focus()
   }
 

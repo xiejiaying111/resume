@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="covers.webp" as="image">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="studies.css">
+<link rel="stylesheet" href="studies.css?v=5">
 </head>
 <body>
 <div class="sky"></div>
@@ -40,12 +40,11 @@
 <button id="sound" aria-label="打开声音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></svg></button>
 </div>
 <div id="shade"></div>
-<section id="panel" role="dialog" aria-modal="true" aria-labelledby="project" inert>
+<section id="panel" role="dialog" aria-modal="true" aria-labelledby="caseName" class="study" inert>
+<div id="caseNav"><button id="another">下一个项目</button>
 <button id="close" aria-label="关闭视频，返回项目" title="关闭 (Esc)"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
-<div id="slot"></div><div id="kind">流程示意 · 12 秒</div>
-<div class="info"><div><h2 id="project"></h2><p id="desc"></p><p id="tools"></p></div><button id="another">下一个项目</button></div>
-<div id="caseNav" hidden></div>
-<div id="story" hidden>
+</div>
+<div id="story">
  <div class="storyGrid">
   <div class="overview">
    <div class="context"><span id="area"></span><time id="period"></time></div>
@@ -54,7 +53,7 @@
   </div>
   <div class="reel">
    <div id="stage"></div>
-   <p id="reelCaption" hidden>操作实录 · 从文案到文字动效</p>
+   <p id="reelCaption" hidden></p>
    <div id="chapters" role="group" aria-label="跳转到演示片段"></div>
   </div>
   <div class="evidence">
@@ -84,6 +83,6 @@
 <section><h3>技术与交付</h3><p>用 Python、FastAPI 和 Pydantic 搭建问答服务，完成 8 项接口契约测试。用 pytest、Vitest 和真机验证版本，通过 GitHub Actions 构建并分发 Android 安装包。</p></section>
 <section><h3>教育背景</h3><div class="entry"><h4>防灾科技学院</h4><time>2020.09 – 2024.06</time></div><p>通信工程 · 本科</p></section>
 </article></div></dialog>
-<script src="studies.js"></script>
-<script src="main.js"></script>
+<script src="studies.js?v=5"></script>
+<script src="main.js?v=5"></script>
 </body></html>
