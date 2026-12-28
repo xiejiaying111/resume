@@ -165,3 +165,11 @@
 @media(max-height:740px) and (orientation:portrait),(max-height:590px) and (orientation:landscape){
  #items .mealSummary{display:none}
 }
+.projectLinks{display:flex;flex-wrap:wrap;gap:6px 22px}
+.trainingShots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 4px}
+.trainingShots figure{margin:0;text-align:center}
+.trainingShots img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.trainingShots figcaption{margin-top:9px;font-size:14px;color:var(--muted);line-height:1.5}
+@media(max-width:540px){
+ .trainingShots{grid-template-columns:min(100%,300px);justify-content:center}
+}

@@ -3,7 +3,7 @@ const $=s=>document.getElementById(s)
 const data=[
  ['接话','浏览器扩展','关联评论与上文，生成候选回复，选好后填入草稿。','left top'],
  ['FitTogether',studies.FitTogether.category,'拍照估算一餐，核对份量后保存。两个人可以按授权查看彼此的记录。','right top'],
- ['DoWhat','个人健身训练','按目标选课，跟练、计时，完成一次训练打卡。','left bottom'],
+ ['DoWhat','个人健身训练','按目标选课，跟练打卡和力量训练记在一起。','left bottom'],
  ['MotionGit','云端视频制作','将五段素材按顺序排列，对齐配音和字幕，导出竖屏短片。','right bottom']
 ]
 // The directory plays a trailer. Expanding the same card opens the working demo.
@@ -29,7 +29,7 @@ for(const i of [1,0,2,3]){
  const b=document.createElement('button'),n=document.createElement('strong'),d=document.createElement('span'),v=document.createElement('em')
  n.textContent=data[i][0];d.textContent=data[i][1];v.textContent='播放演示'
  b.append(n,d,v)
- if(studies[data[i][0]].recording)b.append(node('small',data[i][2],'mealSummary'))
+ if(studies[data[i][0]].recording||data[i][0]==='DoWhat')b.append(node('small',data[i][2],'mealSummary'))
  b.onclick=()=>{scrollBack=resume.scrollTop;resume.close();fromCV=true;open(i,b)}
  $('cvprojects').append(b)
 }
@@ -304,7 +304,7 @@ const story=$('story'),chapters=$('chapters')
 function showDetails(i){
  const name=data[i][0],study=studies[name]
  panel.classList.toggle('vertical',!!media[i].portrait)
- panel.classList.toggle('meal',!!study.recording)
+ panel.classList.toggle('meal',!!study.recording||name==='DoWhat')
  $('statsNote').hidden=!study.statsNote
  $('statsNote').textContent=study.statsNote||''
  panel.scrollTop=0
@@ -339,6 +339,29 @@ function showDetails(i){
    flows.append(row)
   }
   $('account').lastElementChild.append(flows)
+ }
+ if(study.screenshots){
+  const pair=node('div','','trainingShots')
+  for(const [src,label] of study.screenshots){
+   const figure=node('figure',''),img=new Image(390,844)
+   img.alt=label
+   img.src=src
+   figure.append(img,node('figcaption',label))
+   pair.append(figure)
+  }
+  $('account').lastElementChild.append(pair)
+ }
+ if(study.links){
+  const links=node('div','','projectLinks')
+  for(const [label,url] of study.links){
+   const a=node('a',label,'original')
+   a.href=url
+   a.target='_blank'
+   a.rel='noopener'
+   a.onclick=()=>videos[i].pause()
+   links.append(a)
+  }
+  $('account').append(links)
  }
  if(study.recording){
   const a=node('a','看原始操作录屏','original')
@@ -466,7 +489,7 @@ data.forEach(([name,sub,desc,pos],i)=>{
  el.querySelector('.frame').append(retry)
  deck.append(el);cards.push(el);videos.push(el.querySelector('video'));poses.push({v:{}})
  let row=document.createElement('button');row.innerHTML=name+'<span>'+sub+'</span>'
- if(studies[name].recording)row.append(node('small',desc,'mealSummary'))
+ if(studies[name].recording||name==='DoWhat')row.append(node('small',desc,'mealSummary'))
  $('items').append(row);rows.push(row)
  // On touch screens the first tap takes the place of hovering a new row.
  let touchSelect=false
